@@ -71,7 +71,11 @@ static uint8_t calculate_cksum(void *data, size_t len)
 static void wifi_event_handler(void *arg, esp_event_base_t event_base,
                                int32_t event_id, void *event_data)
 {
-    if (event_id == WIFI_EVENT_AP_STACONNECTED) {
+    if (event_id == WIFI_EVENT_AP_START) {
+        DEBUG_PRINT_LOCAL("SoftAP started");
+    } else if (event_id == WIFI_EVENT_AP_STOP) {
+        DEBUG_PRINT_LOCAL("SoftAP stopped");
+    } else if (event_id == WIFI_EVENT_AP_STACONNECTED) {
         wifi_event_ap_staconnected_t *event = (wifi_event_ap_staconnected_t *) event_data;
         DEBUG_PRINT_LOCAL("station" MACSTR "join, AID=%d", MAC2STR(event->mac), event->aid);
 
@@ -315,6 +319,7 @@ void wifiInit(void)
 
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+    ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
 
     ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT,
                     ESP_EVENT_ANY_ID,
@@ -334,7 +339,13 @@ void wifiInit(void)
         .ap = {
             .channel = WIFI_CH,
             .max_connection = WIFI_MAX_STA_CONN,
-            .authmode = WIFI_AUTH_WPA_WPA2_PSK,
+            .authmode = WIFI_AUTH_WPA2_PSK,
+            .ssid_hidden = 0,
+            .beacon_interval = 100,
+            .pmf_cfg = {
+                .capable = false,
+                .required = false,
+            },
         },
     };
 
@@ -349,8 +360,11 @@ void wifiInit(void)
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &wifi_config));
     ESP_ERROR_CHECK(esp_wifi_start());
-    esp_wifi_set_channel(WIFI_CH, WIFI_SECOND_CHAN_NONE);
+    ESP_ERROR_CHECK(esp_wifi_set_bandwidth(WIFI_IF_AP, WIFI_BW20));
+    esp_wifi_set_ps(WIFI_PS_NONE);
+    esp_wifi_set_max_tx_power(60);
 #ifdef CONFIG_ESPNOW_CONTROL
+    esp_wifi_set_channel(WIFI_CH, WIFI_SECOND_CHAN_NONE);
     espnow_config_t espnow_config = ESPNOW_INIT_CONFIG_DEFAULT();
     espnow_init(&espnow_config);
     esp_event_handler_register(ESP_EVENT_ESPNOW, ESP_EVENT_ANY_ID, app_espnow_event_handler, NULL);
@@ -365,7 +379,13 @@ void wifiInit(void)
     ESP_ERROR_CHECK(esp_netif_dhcps_stop(ap_netif));
     ESP_ERROR_CHECK(esp_netif_set_ip_info(ap_netif, &ip_info));
     ESP_ERROR_CHECK(esp_netif_dhcps_start(ap_netif));
-    DEBUG_PRINT_LOCAL("wifi_init_softap complete.SSID:%s password:%s", WIFI_SSID, WIFI_PWD);
+    uint8_t primary_ch = 0;
+    wifi_second_chan_t second_ch = WIFI_SECOND_CHAN_NONE;
+    int8_t tx_power_qdbm = 0;
+    esp_wifi_get_channel(&primary_ch, &second_ch);
+    esp_wifi_get_max_tx_power(&tx_power_qdbm);
+    DEBUG_PRINT_LOCAL("wifi_init_softap complete. SSID:%s ch:%u tx_power:%.2fdBm password:%s",
+                      WIFI_SSID, primary_ch, (double)(tx_power_qdbm * 0.25f), WIFI_PWD);
 
     if (udp_server_create(NULL) == ESP_FAIL) {
         DEBUG_PRINT_LOCAL("UDP server create socket failed");

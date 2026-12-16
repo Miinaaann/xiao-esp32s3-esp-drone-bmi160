@@ -111,7 +111,7 @@ static bool pwmTimerInit(void)
      */
     ledc_timer_config_t ledc_timer = {
         .duty_resolution = MOTORS_PWM_BITS, // resolution of PWM duty
-        .freq_hz = 15000,					// frequency of PWM signal
+        .freq_hz = CONFIG_MOTOR_PWM_FREQ_HZ, // frequency of PWM signal
         .speed_mode = LEDC_LOW_SPEED_MODE, // timer mode
         .timer_num = LEDC_TIMER_0,			// timer index
         .clk_cfg = LEDC_AUTO_CLK,

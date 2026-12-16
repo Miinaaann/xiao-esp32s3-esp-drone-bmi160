@@ -36,15 +36,10 @@ static bool isInit;
 static adc_oneshot_unit_handle_t adc_handle;
 static adc_cali_handle_t adc_cali_handle;
 static bool calibration_enabled;
-#ifdef CONFIG_IDF_TARGET_ESP32
-static const adc_channel_t channel = ADC_CHANNEL_7; //GPIO35 if ADC1
-#else
-static const adc_channel_t channel = ADC_CHANNEL_1;     // GPIO2 if ADC1
-#endif
-
+static adc_channel_t channel = ADC_CHANNEL_1;
+static adc_unit_t unit = ADC_UNIT_1;
 static const adc_bitwidth_t width = ADC_BITWIDTH_DEFAULT;
 static const adc_atten_t atten = ADC_ATTEN_DB_12;
-static const adc_unit_t unit = ADC_UNIT_1;
 #define DEFAULT_VREF 1100 //Use adc2_vref_to_gpio() to obtain a better estimate
 #define NO_OF_SAMPLES   30          //Multisampling
 
@@ -114,11 +109,21 @@ void adcInit(void)
         return;
     }
 
+    esp_err_t result = adc_oneshot_io_to_channel(CONFIG_ADC1_PIN, &unit, &channel);
+    if (result != ESP_OK) {
+        DEBUG_PRINTE("ADC GPIO%d lookup failed: %s\n", CONFIG_ADC1_PIN, esp_err_to_name(result));
+        return;
+    }
+    if (unit != ADC_UNIT_1) {
+        DEBUG_PRINTE("ADC GPIO%d is not on ADC_UNIT_1 (unit=%d)\n", CONFIG_ADC1_PIN, (int)unit);
+        return;
+    }
+
     adc_oneshot_unit_init_cfg_t unit_config = {
         .unit_id = unit,
         .ulp_mode = ADC_ULP_MODE_DISABLE,
     };
-    esp_err_t result = adc_oneshot_new_unit(&unit_config, &adc_handle);
+    result = adc_oneshot_new_unit(&unit_config, &adc_handle);
     if (result != ESP_OK) {
         DEBUG_PRINTE("ADC unit init failed: %s\n", esp_err_to_name(result));
         return;
@@ -139,6 +144,7 @@ void adcInit(void)
     calibration_enabled = initCalibration();
 
     isInit = true;
+    DEBUG_PRINTI("ADC initialized on GPIO%d (unit=%d, ch=%d)", CONFIG_ADC1_PIN, (int)unit, (int)channel);
 }
 
 bool adcTest(void)

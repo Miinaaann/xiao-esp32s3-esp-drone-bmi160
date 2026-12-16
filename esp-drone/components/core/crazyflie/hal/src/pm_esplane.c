@@ -335,6 +335,12 @@ void pmTask(void *param)
   extBatteryCurrent = pmMeasureExtBatteryCurrent();
   pmSetBatteryVoltage(extBatteryVoltage);
   batteryLevel = pmBatteryChargeFromVoltage(pmGetBatteryVoltage()) * 10;
+  static bool initialVbatLogged = false;
+  if (!initialVbatLogged) {
+    DEBUG_PRINTI("Initial VBAT: %.2f V (%u mV, level=%u%%)",
+                 (double)extBatteryVoltage, extBatteryVoltageMV, batteryLevel);
+    initialVbatLogged = true;
+  }
 #ifdef DEBUG_EP2
   DEBUG_PRINTD("batteryLevel=%u extBatteryVoltageMV=%u \n", batteryLevel, extBatteryVoltageMV);
 #endif

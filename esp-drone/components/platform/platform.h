@@ -25,10 +25,15 @@
 #include <stdbool.h>
 
 #include "motors.h"
+#include "sdkconfig.h"
 
 #define PLATFORM_DEVICE_TYPE_STRING_MAX_LEN (32 + 1)
 #define PLATFORM_DEVICE_TYPE_MAX_LEN (4 + 1)
+#ifdef CONFIG_IMU_BMI160
+#define SENSOR_INCLUDED_BMI160
+#else
 #define SENSOR_INCLUDED_MPU6050_HMC5883L_MS5611
+#endif
 
 typedef enum {
 #ifdef SENSOR_INCLUDED_BMI088_BMP388
@@ -49,6 +54,10 @@ typedef enum {
 
 #ifdef SENSOR_INCLUDED_BOSCH
     SensorImplementation_bosch,
+#endif
+
+#ifdef SENSOR_INCLUDED_BMI160
+    SensorImplementation_bmi160,
 #endif
 
     SensorImplementation_COUNT,

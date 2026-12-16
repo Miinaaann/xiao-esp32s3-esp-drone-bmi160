@@ -24,11 +24,16 @@ if(CONFIG_ESPNOW_CONTROL)
   list(APPEND crazyflie_transport_sources "./hal/src/espnow_ctrl.c")
 endif()
 
+set(crazyflie_sensor_sources "./hal/src/sensors_mpu6050_hm5883L_ms5611.c")
+if(CONFIG_IMU_BMI160)
+  set(crazyflie_sensor_sources "./hal/src/sensors_bmi160.c")
+endif()
+
 idf_component_register(SRCS "./hal/src/buzzer.c" 
                 "./hal/src/freeRTOSdebug.c" 
                 "./hal/src/ledseq.c" 
                 "./hal/src/pm_esplane.c" 
-                "./hal/src/sensors_mpu6050_hm5883L_ms5611.c" 
+                ${crazyflie_sensor_sources}
                 "./hal/src/sensors.c" 
                 "./hal/src/transport.c"
                 "./hal/src/usec_time.c" 
@@ -95,7 +100,7 @@ idf_component_register(SRCS "./hal/src/buzzer.c"
                 "./utils/src/version.c"
                 "./utils/src/rateSupervisor.c"
                 INCLUDE_DIRS "./hal/interface" "./modules/interface" "./utils/interface"
-                REQUIRES i2c_bus deck mpu6050 ms5611 hmc5883l pmw3901 vl53l1 vl53l0 platform config led eeprom dsp_lib motors adc esp_timer esp_driver_gpio ${crazyflie_transport_requires})
+                REQUIRES i2c_bus deck mpu6050 bmi160 ms5611 hmc5883l pmw3901 vl53l1 vl53l0 platform config led eeprom dsp_lib motors adc esp_timer esp_driver_gpio ${crazyflie_transport_requires})
 
 idf_component_get_property( FREERTOS_ORIG_INCLUDE_PATH freertos ORIG_INCLUDE_PATH)
 target_include_directories(${COMPONENT_TARGET} PUBLIC

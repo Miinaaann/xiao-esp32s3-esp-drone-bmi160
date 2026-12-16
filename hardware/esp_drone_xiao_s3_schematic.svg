@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1820" height="1130" viewBox="0 0 1820 1130" font-family="Segoe UI, Arial, sans-serif">
+  <style>
+    .w   { stroke:#222; stroke-width:1.6; fill:none; }
+    .hp  { stroke:#d00000; stroke-width:4; fill:none; }
+    .hg  { stroke:#000; stroke-width:4; fill:none; }
+    .box { fill:#fff; stroke:#333; stroke-width:2; }
+    .sec { fill:#f7f9fc; stroke:#c5cfdd; stroke-width:1.2; }
+    .t   { font-size:12px; fill:#222; }
+    .s   { font-size:10.5px; fill:#555; }
+    .h   { font-size:15px; font-weight:700; fill:#1b3a6b; }
+    .ttl { font-size:22px; font-weight:700; fill:#111; }
+    .vbat{ font-size:12px; font-weight:700; fill:#d00000; }
+    .gndt{ font-size:12px; font-weight:700; fill:#000; }
+    .v33 { font-size:12px; font-weight:700; fill:#d97a00; }
+    .i2c { font-size:12px; font-weight:700; fill:#0057b8; }
+    .pwm { font-size:12px; font-weight:700; fill:#7a1fa2; }
+    .led { font-size:12px; font-weight:700; fill:#1b8a3a; }
+    .nc  { font-size:12px; fill:#999; }
+    .dot { fill:#222; }
+  </style>
+
+  <defs>
+    <g id="gnd" class="w">
+      <line x1="-14" y1="0" x2="14" y2="0"/>
+      <line x1="-9" y1="6" x2="9" y2="6"/>
+      <line x1="-4" y1="12" x2="4" y2="12"/>
+    </g>
+
+    <!-- Satu kanal driver motor (relatif 0,0) -->
+    <g id="ch">
+      <rect x="0" y="0" width="290" height="460" rx="8" class="sec"/>
+      <!-- VBAT ke motor + dan katoda dioda -->
+      <text x="150" y="56" class="vbat" text-anchor="middle">VBAT</text>
+      <line x1="150" y1="62" x2="150" y2="100" class="hp"/>
+      <line x1="150" y1="80" x2="240" y2="80" class="hp"/>
+      <circle cx="150" cy="80" r="3.5" class="dot"/>
+      <!-- Motor -->
+      <circle cx="150" cy="130" r="30" fill="#fff" stroke="#222" stroke-width="2"/>
+      <text x="150" y="136" font-size="16" font-weight="700" text-anchor="middle">M</text>
+      <text x="128" y="104" class="t">+</text>
+      <text x="129" y="170" class="t">−</text>
+      <line x1="150" y1="160" x2="150" y2="200" class="hp"/>
+      <!-- node drain -->
+      <line x1="150" y1="200" x2="240" y2="200" class="w"/>
+      <circle cx="150" cy="200" r="3.5" class="dot"/>
+      <!-- Dioda Schottky flyback (katoda ke VBAT) -->
+      <line x1="240" y1="80" x2="240" y2="118" class="w"/>
+      <line x1="226" y1="118" x2="254" y2="118" stroke="#222" stroke-width="2.5"/>
+      <polygon points="226,150 254,150 240,118" fill="#fff" stroke="#222" stroke-width="1.8"/>
+      <line x1="240" y1="150" x2="240" y2="200" class="w"/>
+      <text x="258" y="132" class="t">SD</text>
+      <text x="258" y="146" class="s">SS14</text>
+      <text x="258" y="160" class="s">1N5819</text>
+      <!-- MOSFET N-channel -->
+      <line x1="150" y1="200" x2="150" y2="242" class="hp"/>
+      <line x1="150" y1="242" x2="142" y2="242" class="w"/>
+      <line x1="142" y1="234" x2="142" y2="286" stroke="#222" stroke-width="3"/>
+      <line x1="132" y1="240" x2="132" y2="280" stroke="#222" stroke-width="2"/>
+      <line x1="142" y1="260" x2="150" y2="260" class="w"/>
+      <polygon points="142,260 150,256 150,264" fill="#222"/>
+      <line x1="150" y1="260" x2="150" y2="278" class="w"/>
+      <line x1="142" y1="278" x2="150" y2="278" class="w"/>
+      <line x1="150" y1="278" x2="150" y2="330" class="hg"/>
+      <use xlink:href="#gnd" href="#gnd" x="150" y="330"/>
+      <text x="156" y="232" class="s">D</text>
+      <text x="156" y="300" class="s">S</text>
+      <text x="119" y="252" class="s">G</text>
+      <text x="162" y="258" class="t" font-weight="700">Q</text>
+      <text x="162" y="272" class="s">IRLB8721</text>
+      <text x="162" y="284" class="s">(alt. IRLZ44N)</text>
+      <!-- Resistor gate 100 ohm -->
+      <line x1="56" y1="260" x2="60" y2="260" class="w"/>
+      <rect x="60" y="252" width="30" height="16" fill="#fff" stroke="#222" stroke-width="1.6"/>
+      <line x1="90" y1="260" x2="132" y2="260" class="w"/>
+      <text x="75" y="246" class="s" text-anchor="middle">100Ω</text>
+      <!-- Pull-down 10k -->
+      <circle cx="110" cy="260" r="3.5" class="dot"/>
+      <line x1="110" y1="260" x2="110" y2="288" class="w"/>
+      <rect x="102" y="288" width="16" height="30" fill="#fff" stroke="#222" stroke-width="1.6"/>
+      <line x1="110" y1="318" x2="110" y2="345" class="w"/>
+      <use xlink:href="#gnd" href="#gnd" x="110" y="345"/>
+      <text x="98" y="308" class="s" text-anchor="end">10k</text>
+      <!-- keterangan -->
+      <text x="12" y="392" class="s">Motor + (kabel merah / putih)  → VBAT</text>
+      <text x="12" y="408" class="s">Motor − (kabel biru / hitam)   → Drain Q</text>
+      <text x="12" y="424" class="s">Dioda: katoda (garis) → VBAT, anoda → Drain</text>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1820" height="1130" fill="#ffffff"/>
+  <text x="40" y="44" class="ttl">ESP-Drone · XIAO ESP32-S3 + MPU6050 + 4× Motor 8520 — Skematik v1.0 (Tahap 1: Stabilize)</text>
+
+  <!-- ====================== 1. DAYA ====================== -->
+  <rect x="20" y="64" width="600" height="320" rx="8" class="sec"/>
+  <text x="36" y="88" class="h">1. DAYA</text>
+  <!-- Baterai J1 -->
+  <line x1="100" y1="150" x2="100" y2="190" class="hp"/>
+  <line x1="80" y1="190" x2="120" y2="190" stroke="#222" stroke-width="2.5"/>
+  <line x1="90" y1="200" x2="110" y2="200" stroke="#222" stroke-width="2.5"/>
+  <line x1="80" y1="210" x2="120" y2="210" stroke="#222" stroke-width="2.5"/>
+  <line x1="90" y1="220" x2="110" y2="220" stroke="#222" stroke-width="2.5"/>
+  <line x1="100" y1="220" x2="100" y2="260" class="hg"/>
+  <use xlink:href="#gnd" href="#gnd" x="100" y="260"/>
+  <text x="124" y="188" class="t">+</text>
+  <text x="74" y="196" class="t" text-anchor="end" font-weight="700">J1</text>
+  <text x="74" y="211" class="s" text-anchor="end">LiPo 1S</text>
+  <text x="74" y="224" class="s" text-anchor="end">3.7 V</text>
+  <!-- Bus VBAT -->
+  <line x1="100" y1="150" x2="590" y2="150" class="hp"/>
+  <text x="140" y="140" class="vbat">VBAT (3.0 – 4.2 V)</text>
+  <text x="372" y="140" class="s">→ BAT+ XIAO &amp; semua Motor +</text>
+  <!-- C1 220uF -->
+  <circle cx="200" cy="150" r="3.5" class="dot"/>
+  <line x1="200" y1="150" x2="200" y2="195" class="w"/>
+  <line x1="185" y1="195" x2="215" y2="195" stroke="#222" stroke-width="2.5"/>
+  <path d="M185,207 Q200,199 215,207" stroke="#222" stroke-width="2.5" fill="none"/>
+  <line x1="200" y1="203" x2="200" y2="260" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="200" y="260"/>
+  <text x="182" y="191" class="t" text-anchor="end">+</text>
+  <text x="218" y="198" class="t" font-weight="700">C1</text>
+  <text x="218" y="212" class="s">220µF 16V</text>
+  <!-- C2 100nF -->
+  <circle cx="330" cy="150" r="3.5" class="dot"/>
+  <line x1="330" y1="150" x2="330" y2="197" class="w"/>
+  <line x1="315" y1="197" x2="345" y2="197" stroke="#222" stroke-width="2.5"/>
+  <line x1="315" y1="205" x2="345" y2="205" stroke="#222" stroke-width="2.5"/>
+  <line x1="330" y1="205" x2="330" y2="260" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="330" y="260"/>
+  <text x="350" y="198" class="t" font-weight="700">C2</text>
+  <text x="350" y="212" class="s">100nF</text>
+  <!-- Pembagi tegangan R9/R10 + C3 -->
+  <circle cx="460" cy="150" r="3.5" class="dot"/>
+  <line x1="460" y1="150" x2="460" y2="175" class="w"/>
+  <rect x="452" y="175" width="16" height="35" fill="#fff" stroke="#222" stroke-width="1.6"/>
+  <line x1="460" y1="210" x2="460" y2="255" class="w"/>
+  <rect x="452" y="255" width="16" height="35" fill="#fff" stroke="#222" stroke-width="1.6"/>
+  <line x1="460" y1="290" x2="460" y2="320" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="460" y="320"/>
+  <text x="446" y="192" class="t" text-anchor="end" font-weight="700">R9</text>
+  <text x="446" y="205" class="s" text-anchor="end">100k</text>
+  <text x="446" y="272" class="t" text-anchor="end" font-weight="700">R10</text>
+  <text x="446" y="285" class="s" text-anchor="end">100k</text>
+  <circle cx="460" cy="240" r="3.5" class="dot"/>
+  <line x1="460" y1="240" x2="560" y2="240" class="w"/>
+  <circle cx="560" cy="240" r="3.5" class="dot"/>
+  <line x1="560" y1="240" x2="560" y2="262" class="w"/>
+  <line x1="545" y1="262" x2="575" y2="262" stroke="#222" stroke-width="2.5"/>
+  <line x1="545" y1="270" x2="575" y2="270" stroke="#222" stroke-width="2.5"/>
+  <line x1="560" y1="270" x2="560" y2="320" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="560" y="320"/>
+  <text x="580" y="266" class="t" font-weight="700">C3</text>
+  <text x="580" y="280" class="s">100nF</text>
+  <text x="470" y="232" class="i2c" style="fill:#0a7d8c">VBAT_SENSE → D1 (GPIO2)</text>
+  <text x="36" y="356" class="s">• C1 &amp; C2 dipasang sedekat mungkin dengan pad BAT+/BAT− XIAO (perhatikan polaritas C1).</text>
+  <text x="36" y="372" class="s">• VBAT_SENSE = VBAT/2 (maks 2.1 V). Firmware membaca baterai dari ADC1_CH1 = GPIO2 (tetap, tidak bisa diganti).</text>
+
+  <!-- ====================== 2. MIKROKONTROLER ====================== -->
+  <rect x="630" y="64" width="540" height="500" rx="8" class="sec"/>
+  <text x="646" y="88" class="h">2. MIKROKONTROLER</text>
+  <rect x="800" y="110" width="220" height="380" rx="6" class="box"/>
+  <text x="910" y="134" text-anchor="middle" font-size="13" font-weight="700">U1  XIAO ESP32-S3</text>
+  <!-- kiri: D0..D6 (pin 1..7) -->
+  <g class="t">
+    <text x="810" y="164">1  D0 · GPIO1</text>
+    <text x="810" y="209">2  D1 · GPIO2</text>
+    <text x="810" y="254">3  D2 · GPIO3</text>
+    <text x="810" y="299">4  D3 · GPIO4</text>
+    <text x="810" y="344">5  D4 · GPIO5</text>
+    <text x="810" y="389">6  D5 · GPIO6</text>
+    <text x="810" y="434">7  D6 · GPIO43</text>
+  </g>
+  <g class="w">
+    <line x1="740" y1="160" x2="800" y2="160"/>
+    <line x1="740" y1="205" x2="800" y2="205"/>
+    <line x1="740" y1="250" x2="800" y2="250"/>
+    <line x1="740" y1="295" x2="800" y2="295"/>
+    <line x1="740" y1="340" x2="800" y2="340"/>
+    <line x1="740" y1="385" x2="800" y2="385"/>
+    <line x1="740" y1="430" x2="800" y2="430"/>
+  </g>
+  <text x="735" y="164" class="led" text-anchor="end">LED_R</text>
+  <text x="735" y="209" class="i2c" text-anchor="end" style="fill:#0a7d8c">VBAT_SENSE</text>
+  <text x="735" y="254" class="pwm" text-anchor="end">M3_PWM</text>
+  <text x="735" y="299" class="pwm" text-anchor="end">M4_PWM</text>
+  <text x="735" y="344" class="pwm" text-anchor="end">M1_PWM</text>
+  <text x="735" y="389" class="pwm" text-anchor="end">M2_PWM</text>
+  <text x="735" y="434" class="led" text-anchor="end">LED_G</text>
+  <!-- kanan: 5V, GND, 3V3, D10, D9, D8, D7 (pin 14..8) -->
+  <g class="t" text-anchor="end">
+    <text x="1010" y="164">5V  14</text>
+    <text x="1010" y="209">GND  13</text>
+    <text x="1010" y="254">3V3  12</text>
+    <text x="1010" y="299">GPIO9 · D10  11</text>
+    <text x="1010" y="344">GPIO8 · D9  10</text>
+    <text x="1010" y="389">GPIO7 · D8  9</text>
+    <text x="1010" y="434">GPIO44 · D7  8</text>
+  </g>
+  <g class="w">
+    <line x1="1020" y1="160" x2="1080" y2="160"/>
+    <line x1="1020" y1="205" x2="1080" y2="205"/>
+    <line x1="1020" y1="250" x2="1080" y2="250"/>
+    <line x1="1020" y1="295" x2="1080" y2="295"/>
+    <line x1="1020" y1="340" x2="1080" y2="340"/>
+    <line x1="1020" y1="385" x2="1080" y2="385"/>
+    <line x1="1020" y1="430" x2="1080" y2="430"/>
+  </g>
+  <text x="1085" y="164" class="nc">NC</text>
+  <text x="1085" y="209" class="gndt">GND</text>
+  <text x="1085" y="254" class="v33">+3V3</text>
+  <text x="1085" y="299" class="i2c">MPU_INT</text>
+  <text x="1085" y="344" class="i2c">I2C_SCL</text>
+  <text x="1085" y="389" class="i2c">I2C_SDA</text>
+  <text x="1085" y="434" class="nc">NC</text>
+  <text x="910" y="458" class="s" text-anchor="middle">USB-C: flash &amp; console (USB-Serial/JTAG)</text>
+  <text x="910" y="474" class="s" text-anchor="middle">LED onboard GPIO21 (aktif-LOW) = LED_BLUE</text>
+  <!-- Pad BAT di bawah board -->
+  <line x1="860" y1="490" x2="860" y2="528" class="hp"/>
+  <line x1="960" y1="490" x2="960" y2="528" class="hg"/>
+  <use xlink:href="#gnd" href="#gnd" x="960" y="528"/>
+  <text x="866" y="506" class="s">BAT+</text>
+  <text x="966" y="506" class="s">BAT−</text>
+  <text x="860" y="546" class="vbat" text-anchor="middle">VBAT</text>
+  <text x="1010" y="552" class="s" text-anchor="middle">(pad di sisi bawah)</text>
+  <text x="646" y="552" class="s">Antena U.FL wajib terpasang</text>
+
+  <!-- ====================== 3. IMU ====================== -->
+  <rect x="20" y="400" width="600" height="560" rx="8" class="sec"/>
+  <text x="36" y="424" class="h">3. IMU</text>
+  <rect x="330" y="450" width="200" height="330" rx="6" class="box"/>
+  <text x="430" y="474" text-anchor="middle" font-size="13" font-weight="700">U2  GY-521</text>
+  <text x="430" y="490" text-anchor="middle" class="s">(MPU6050)</text>
+  <g class="t">
+    <text x="340" y="519">VCC</text>
+    <text x="340" y="554">GND</text>
+    <text x="340" y="589">SCL</text>
+    <text x="340" y="624">SDA</text>
+    <text x="340" y="659">XDA</text>
+    <text x="340" y="694">XCL</text>
+    <text x="340" y="729">AD0</text>
+  </g>
+  <text x="340" y="764" class="t">INT</text>
+  <g class="w">
+    <line x1="270" y1="515" x2="330" y2="515"/>
+    <line x1="270" y1="550" x2="330" y2="550"/>
+    <line x1="270" y1="585" x2="330" y2="585"/>
+    <line x1="270" y1="620" x2="330" y2="620"/>
+    <line x1="270" y1="655" x2="330" y2="655"/>
+    <line x1="270" y1="690" x2="330" y2="690"/>
+    <line x1="270" y1="725" x2="330" y2="725"/>
+  </g>
+  <line x1="270" y1="760" x2="330" y2="760" class="w"/>
+  <text x="262" y="519" class="v33" text-anchor="end">+3V3</text>
+  <text x="262" y="554" class="gndt" text-anchor="end">GND</text>
+  <text x="262" y="589" class="i2c" text-anchor="end">I2C_SCL</text>
+  <text x="262" y="624" class="i2c" text-anchor="end">I2C_SDA</text>
+  <text x="262" y="659" class="nc" text-anchor="end">NC</text>
+  <text x="262" y="694" class="nc" text-anchor="end">NC</text>
+  <text x="262" y="729" class="gndt" text-anchor="end">GND</text>
+  <text x="262" y="764" class="i2c" text-anchor="end">MPU_INT</text>
+  <!-- C4 dekat VCC-GND -->
+  <circle cx="290" cy="515" r="3" class="dot"/>
+  <circle cx="290" cy="550" r="3" class="dot"/>
+  <line x1="290" y1="515" x2="290" y2="528" class="w"/>
+  <line x1="280" y1="528" x2="300" y2="528" stroke="#222" stroke-width="2.2"/>
+  <line x1="280" y1="536" x2="300" y2="536" stroke="#222" stroke-width="2.2"/>
+  <line x1="290" y1="536" x2="290" y2="550" class="w"/>
+  <text x="150" y="536" class="s">C4 100nF →</text>
+  <text x="440" y="600" class="s">Alamat I2C: 0x68</text>
+  <text x="440" y="616" class="s">(AD0 = GND)</text>
+  <text x="440" y="648" class="s">Pull-up SDA/SCL</text>
+  <text x="440" y="664" class="s">sudah ada</text>
+  <text x="440" y="680" class="s">di modul</text>
+  <text x="36" y="810" class="s">• VCC GY-521 diambil dari pin 3V3 XIAO (bukan VBAT).</text>
+  <text x="36" y="826" class="s">• XDA/XCL dibiarkan kosong (untuk kompas/baro opsional di masa depan).</text>
+  <text x="36" y="842" class="s">• Kabel I2C dibuat pendek (&lt; 10 cm), jauhkan dari kabel motor.</text>
+  <text x="36" y="858" class="s">• Pasang di titik tengah frame di atas foam/double tape peredam getaran.</text>
+  <text x="36" y="874" class="s">• Pin INT WAJIB tersambung (dipakai firmware untuk sinkronisasi sampling).</text>
+
+  <!-- ====================== 4. LED ====================== -->
+  <rect x="630" y="580" width="540" height="190" rx="8" class="sec"/>
+  <text x="646" y="604" class="h">4. LED INDIKATOR</text>
+  <!-- LED merah -->
+  <text x="646" y="664" class="led">LED_R</text>
+  <line x1="700" y1="660" x2="730" y2="660" class="w"/>
+  <rect x="730" y="652" width="40" height="16" fill="#fff" stroke="#222" stroke-width="1.6"/>
+  <text x="750" y="645" class="s" text-anchor="middle">R11 330Ω</text>
+  <line x1="770" y1="660" x2="800" y2="660" class="w"/>
+  <polygon points="800,648 800,672 822,660" fill="#ffd6d6" stroke="#222" stroke-width="1.6"/>
+  <line x1="822" y1="648" x2="822" y2="672" stroke="#222" stroke-width="2.2"/>
+  <line x1="812" y1="644" x2="822" y2="634" class="w"/><line x1="818" y1="646" x2="828" y2="636" class="w"/>
+  <text x="840" y="640" class="s">LED merah 3/5 mm</text>
+  <line x1="822" y1="660" x2="880" y2="660" class="w"/>
+  <line x1="880" y1="660" x2="880" y2="676" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="880" y="676"/>
+  <text x="910" y="664" class="s">Baterai lemah</text>
+  <!-- LED hijau -->
+  <text x="646" y="724" class="led">LED_G</text>
+  <line x1="700" y1="720" x2="730" y2="720" class="w"/>
+  <rect x="730" y="712" width="40" height="16" fill="#fff" stroke="#222" stroke-width="1.6"/>
+  <text x="750" y="705" class="s" text-anchor="middle">R12 330Ω</text>
+  <line x1="770" y1="720" x2="800" y2="720" class="w"/>
+  <polygon points="800,708 800,732 822,720" fill="#d6ffd9" stroke="#222" stroke-width="1.6"/>
+  <line x1="822" y1="708" x2="822" y2="732" stroke="#222" stroke-width="2.2"/>
+  <line x1="812" y1="704" x2="822" y2="694" class="w"/><line x1="818" y1="706" x2="828" y2="696" class="w"/>
+  <text x="840" y="700" class="s">LED hijau 3/5 mm</text>
+  <line x1="822" y1="720" x2="880" y2="720" class="w"/>
+  <line x1="880" y1="720" x2="880" y2="736" class="w"/>
+  <use xlink:href="#gnd" href="#gnd" x="880" y="736"/>
+  <text x="910" y="724" class="s">Data Wi-Fi diterima</text>
+  <text x="646" y="760" class="s">Kaki panjang LED (anoda) ke resistor, kaki pendek (katoda) ke GND.</text>
+
+  <!-- ====================== 6. ORIENTASI ====================== -->
+  <rect x="630" y="786" width="540" height="254" rx="8" class="sec"/>
+  <text x="646" y="810" class="h">6. ORIENTASI (tampak atas)</text>
+  <text x="725" y="840" class="t" text-anchor="middle" font-weight="700">▲ DEPAN</text>
+  <rect x="680" y="852" width="90" height="130" rx="4" fill="#1f4e9c" stroke="#123"/>
+  <text x="725" y="996" class="s" text-anchor="middle">GY-521</text>
+  <line x1="725" y1="917" x2="690" y2="917" stroke="#fff" stroke-width="2.5"/>
+  <polygon points="686,917 698,911 698,923" fill="#fff"/>
+  <text x="700" y="908" fill="#fff" font-size="12" font-weight="700">X</text>
+  <line x1="725" y1="917" x2="725" y2="962" stroke="#fff" stroke-width="2.5"/>
+  <polygon points="725,968 719,956 731,956" fill="#fff"/>
+  <text x="731" y="955" fill="#fff" font-size="12" font-weight="700">Y</text>
+  <text x="784" y="880" class="t">Chip menghadap ATAS</text>
+  <text x="784" y="898" class="t">Panah X → KIRI</text>
+  <text x="784" y="916" class="t">Panah Y → BELAKANG</text>
+  <text x="784" y="940" class="s">(sesuai mapping sumbu</text>
+  <text x="784" y="954" class="s">TARGET_ESP32_S2_DRONE</text>
+  <text x="784" y="968" class="s">di firmware)</text>
+  <!-- Layout motor -->
+  <text x="1060" y="840" class="t" text-anchor="middle" font-weight="700">▲ DEPAN</text>
+  <line x1="1010" y1="880" x2="1110" y2="990" stroke="#888" stroke-width="5"/>
+  <line x1="1110" y1="880" x2="1010" y2="990" stroke="#888" stroke-width="5"/>
+  <circle cx="1010" cy="880" r="25" fill="#e8f0ff" stroke="#1f4e9c" stroke-width="2"/>
+  <circle cx="1110" cy="880" r="25" fill="#ffeaea" stroke="#b00" stroke-width="2"/>
+  <circle cx="1010" cy="990" r="25" fill="#ffeaea" stroke="#b00" stroke-width="2"/>
+  <circle cx="1110" cy="990" r="25" fill="#e8f0ff" stroke="#1f4e9c" stroke-width="2"/>
+  <text x="1010" y="878" class="t" text-anchor="middle" font-weight="700">M4</text>
+  <text x="1010" y="892" class="s" text-anchor="middle">CW ↻</text>
+  <text x="1110" y="878" class="t" text-anchor="middle" font-weight="700">M1</text>
+  <text x="1110" y="892" class="s" text-anchor="middle">CCW ↺</text>
+  <text x="1010" y="988" class="t" text-anchor="middle" font-weight="700">M3</text>
+  <text x="1010" y="1002" class="s" text-anchor="middle">CCW ↺</text>
+  <text x="1110" y="988" class="t" text-anchor="middle" font-weight="700">M2</text>
+  <text x="1110" y="1002" class="s" text-anchor="middle">CW ↻</text>
+  <rect x="1046" y="925" width="28" height="20" fill="#333"/>
+  <text x="1060" y="1032" class="s" text-anchor="middle">Prop A: M2 &amp; M4 · Prop B: M1 &amp; M3</text>
+
+  <!-- ====================== 5. DRIVER MOTOR ====================== -->
+  <text x="1200" y="58" class="h">5. DRIVER MOTOR ×4 (identik)</text>
+  <use xlink:href="#ch" href="#ch" x="1200" y="74"/>
+  <use xlink:href="#ch" href="#ch" x="1510" y="74"/>
+  <use xlink:href="#ch" href="#ch" x="1200" y="554"/>
+  <use xlink:href="#ch" href="#ch" x="1510" y="554"/>
+
+  <!-- M4: kiri-depan -->
+  <text x="1210" y="96" class="t" font-weight="700">M4 · Depan-Kiri · CW · Prop A</text>
+  <text x="1206" y="338" class="pwm" style="font-size:10px">M4_PWM</text>
+  <text x="1212" y="444" class="s">Gate ← D3 (GPIO4) · Q4 · R4 100Ω · R8 10k · SD4</text>
+  <!-- M1: kanan-depan -->
+  <text x="1520" y="96" class="t" font-weight="700">M1 · Depan-Kanan · CCW · Prop B</text>
+  <text x="1516" y="338" class="pwm" style="font-size:10px">M1_PWM</text>
+  <text x="1522" y="444" class="s">Gate ← D4 (GPIO5) · Q1 · R1 100Ω · R5 10k · SD1</text>
+  <!-- M3: kiri-belakang -->
+  <text x="1210" y="576" class="t" font-weight="700">M3 · Belakang-Kiri · CCW · Prop B</text>
+  <text x="1206" y="818" class="pwm" style="font-size:10px">M3_PWM</text>
+  <text x="1212" y="924" class="s">Gate ← D2 (GPIO3) · Q3 · R3 100Ω · R7 10k · SD3</text>
+  <!-- M2: kanan-belakang -->
+  <text x="1520" y="576" class="t" font-weight="700">M2 · Belakang-Kanan · CW · Prop A</text>
+  <text x="1516" y="818" class="pwm" style="font-size:10px">M2_PWM</text>
+  <text x="1522" y="924" class="s">Gate ← D5 (GPIO6) · Q2 · R2 100Ω · R6 10k · SD2</text>
+
+  <!-- ====================== Catatan bawah ====================== -->
+  <text x="20" y="1070" class="t"><tspan class="vbat">━━ Merah tebal</tspan> = jalur arus besar VBAT, <tspan font-weight="700">━━ Hitam tebal</tspan> = jalur GND arus besar → kabel silikon 22–24 AWG. Jalur sinyal boleh kabel tipis 28–30 AWG.</text>
+  <text x="20" y="1090" class="t">Semua GND (XIAO, GY-521, source MOSFET, C1–C4, R5–R10) disatukan di terminal − baterai (star ground). Label net yang sama = tersambung.</text>
+  <text x="20" y="1110" class="t">Total arus 4× motor 8520 ≈ 8–12 A: arus motor TIDAK boleh lewat XIAO; motor + langsung dari bus VBAT, source MOSFET langsung ke − baterai.</text>
+</svg>

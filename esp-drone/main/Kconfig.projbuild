@@ -181,6 +181,25 @@ menu "ESPDrone Config"
     endmenu
 
     menu "sensors config"
+        choice
+            prompt "Primary IMU sensor"
+            default IMU_MPU6050
+
+            config IMU_MPU6050
+                bool "MPU6050 (default ESP-Drone reference)"
+
+            config IMU_BMI160
+                bool "Bosch BMI160 (I2C, e.g. GY-BMI160)"
+        endchoice
+
+        config BMI160_I2C_ADDR
+            hex "BMI160 7-bit I2C address"
+            depends on IMU_BMI160
+            range 0x68 0x69
+            default 0x68
+            help
+                0x68 when SA0/SDO is tied to GND, 0x69 when tied to 3V3.
+
         config I2C0_PIN_SDA
             int "I2C0_PIN_SDA GPIO number"
             range 0 34 if TARGET_ESPLANE_V1
@@ -315,6 +334,10 @@ menu "ESPDrone Config"
     endmenu
 
     menu "led config"
+        config LED_BLUE_ACTIVE_LOW
+            bool "Blue/system LED is active-low (e.g. XIAO ESP32-S3 GPIO21)"
+            default n
+
         config LED_PIN_BLUE
             int "LED_PIN_BLUE GPIO number"
             range 0 34 if TARGET_ESPLANE_V1
@@ -354,6 +377,13 @@ menu "ESPDrone Config"
     endmenu
 
     menu "motors config"
+        config MOTOR_PWM_FREQ_HZ
+            int "Motor LEDC PWM frequency (Hz)"
+            range 1000 40000
+            default 15000
+            help
+                PWM carrier frequency for brushed motors. Use >= 20000 Hz (e.g. 25000) to avoid audible whine.
+
         choice
             prompt "Motor type"
             default MOTOR_BRUSHED_715 if TARGET_ESPLANE_V1 || TARGET_ESPLANE_V2_S2

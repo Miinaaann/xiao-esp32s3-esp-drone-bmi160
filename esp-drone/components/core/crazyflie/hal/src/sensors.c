@@ -56,6 +56,10 @@
 #include "sensors_mpu6050_hm5883L_ms5611.h"
 #endif
 
+#ifdef SENSOR_INCLUDED_BMI160
+#include "sensors_bmi160.h"
+#endif
+
 typedef struct {
   SensorImplementation_t implements;
   void (*init)(void);
@@ -161,6 +165,23 @@ static const sensorsImplementation_t sensorImplementations[SensorImplementation_
     .readBaro = sensorsBoschReadBaro,
     .setAccMode = sensorsBoschSetAccMode,
     .dataAvailableCallback = nullFunction,
+  },
+#endif
+#ifdef SENSOR_INCLUDED_BMI160
+  {
+    .implements = SensorImplementation_bmi160,
+    .init = sensorsBmi160Init,
+    .test = sensorsBmi160Test,
+    .areCalibrated = sensorsBmi160AreCalibrated,
+    .manufacturingTest = sensorsBmi160ManufacturingTest,
+    .acquire = sensorsBmi160Acquire,
+    .waitDataReady = sensorsBmi160WaitDataReady,
+    .readGyro = sensorsBmi160ReadGyro,
+    .readAcc = sensorsBmi160ReadAcc,
+    .readMag = sensorsBmi160ReadMag,
+    .readBaro = sensorsBmi160ReadBaro,
+    .setAccMode = sensorsBmi160SetAccMode,
+    .dataAvailableCallback = sensorsBmi160DataAvailableCallback,
   },
 #endif
 };

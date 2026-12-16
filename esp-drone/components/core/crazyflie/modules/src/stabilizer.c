@@ -328,6 +328,20 @@ static void stabilizerTask(void* param)
       }*/
     }
     calcSensorToOutputLatency(&sensorData);
+    if ((tick % 500) == 0) {
+      DEBUG_PRINTI("ATT R:%+6.1f P:%+6.1f Y:%+6.1f | ACC(%+.2f,%+.2f,%+.2f) | SP T:%.0f R:%+.1f P:%+.1f Yr:%+.1f | VBAT:%.2fV",
+                   (double)state.attitude.roll,
+                   (double)state.attitude.pitch,
+                   (double)state.attitude.yaw,
+                   (double)sensorData.acc.x,
+                   (double)sensorData.acc.y,
+                   (double)sensorData.acc.z,
+                   (double)setpoint.thrust,
+                   (double)setpoint.attitude.roll,
+                   (double)setpoint.attitude.pitch,
+                   (double)setpoint.attitudeRate.yaw,
+                   (double)pmGetBatteryVoltage());
+    }
     tick++;
     STATS_CNT_RATE_EVENT(&stabilizerRate);
 

@@ -25,8 +25,15 @@
 #include <string.h>
 
 #include "platform.h"
+#include "sdkconfig.h"
 #define DEBUG_MODULE "PLATFORM"
 #include "debug_cf.h"
+
+#ifdef CONFIG_IMU_BMI160
+#define DEFAULT_SENSOR_IMPLEMENTATION SensorImplementation_bmi160
+#else
+#define DEFAULT_SENSOR_IMPLEMENTATION SensorImplementation_mpu6050_HMC5883L_MS5611
+#endif
 
 /*to support different hardware platform */
 static platformConfig_t configs[] = {
@@ -34,14 +41,14 @@ static platformConfig_t configs[] = {
     {
         .deviceType = "EP20",
         .deviceTypeName = "ESPlane 2.0 ",
-        .sensorImplementation = SensorImplementation_mpu6050_HMC5883L_MS5611,
+        .sensorImplementation = DEFAULT_SENSOR_IMPLEMENTATION,
         .physicalLayoutAntennasAreClose = false,
         .motorMap = motorMapDefaultBrushed,
     },
     {
         .deviceType = "ED12",
         .deviceTypeName = "ESP_Drone_v1_2",
-        .sensorImplementation = SensorImplementation_mpu6050_HMC5883L_MS5611,
+        .sensorImplementation = DEFAULT_SENSOR_IMPLEMENTATION,
         .physicalLayoutAntennasAreClose = false,
         .motorMap = motorMapDefaultBrushed,
     },
