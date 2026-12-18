@@ -1,7 +1,5 @@
 # XIAO ESP32-S3 ESP-Drone (BMI160)
 
-> **Status:** Hardware & Firmware Verified — Pending Final Hover Flight Test & PID Tuning
-
 Custom **ESP-Drone** quadcopter flight controller built around the **Seeed Studio XIAO ESP32-S3**, a **Bosch BMI160 (GY-BMI160)** 6-axis IMU over I2C, **4x AO3404** low-side N-MOSFET brushed motor drivers (8520 coreless motors), and resistive battery voltage sensing (`VBAT_SENSE`).
 
 Built on top of [`espressif/esp-drone`](https://github.com/espressif/esp-drone) (upstream base commit `9d5a4f8`).
@@ -60,14 +58,6 @@ Built on top of [`espressif/esp-drone`](https://github.com/espressif/esp-drone) 
 - **Safe Arming & Watchdog Disarm Flow:** Implemented auto-arming on zero-thrust CRTP setpoints in `crtp_commander_rpyt.c` and automatic disarming on commander shutdown watchdog timeout in `commander.c`.
 - **Board-Specific Peripherals (`sdkconfig.defaults.esp32s3`):** Added dynamic GPIO-to-ADC1 channel lookup in `adc_esp32.c` (`CONFIG_ADC1_PIN`), configurable brushed motor PWM frequency (`CONFIG_MOTOR_PWM_FREQ_HZ=25000`), and active-low blue status LED support (`CONFIG_LED_BLUE_ACTIVE_LOW=y`).
 - **SoftAP & USB Console Tuning:** Configured `wifi_esp32.c` and `sdkconfig.defaults.esp32s3` for XIAO ESP32-S3 SoftAP stability (`WIFI_STORAGE_RAM`, channel 11, 15 dBm max TX power, full RF calibration on boot, and native USB Serial/JTAG console).
-
-## Verification Status
-
-- [x] BMI160 I2C (`0x68`), `CHIP_ID=0xD1`, and `INT1` Data Ready interrupt verification ([`testing/test_bmi160`](testing/test_bmi160/test_bmi160.ino))
-- [x] 4-channel 25 kHz LEDC PWM + AO3404 MOSFET motor drive sequence and throttle ramp verification ([`testing/test_4motors`](testing/test_4motors/test_4motors.ino))
-- [x] ESP-IDF firmware build & flash on XIAO ESP32-S3 with `VBAT_SENSE` ADC telemetry and Wi-Fi SoftAP link
-- [x] Crazyflie Client (`cfclient`) connection, live attitude & `imu_calib` parameter tuning, and zero-thrust arm / WDT disarm safety flow
-- [ ] Free-hover flight test confirmation & final PID tuning
 
 ## Building & Flashing (ESP-IDF)
 
