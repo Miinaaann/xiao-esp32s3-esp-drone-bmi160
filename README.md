@@ -1,5 +1,11 @@
 # XIAO ESP32-S3 ESP-Drone (BMI160)
 
+![MCU](https://img.shields.io/badge/MCU-Seeed%20XIAO%20ESP32--S3-blue)
+![Framework](https://img.shields.io/badge/Framework-ESP--IDF%20(ESP--Drone)-E7352C)
+![IMU](https://img.shields.io/badge/IMU-Bosch%20BMI160%20I2C-informational)
+![Motors](https://img.shields.io/badge/Motors-4x%20AO3404%2025kHz%20PWM-orange)
+![License](https://img.shields.io/badge/License-GPL--3.0-green)
+
 Custom **ESP-Drone** quadcopter flight controller built around the **Seeed Studio XIAO ESP32-S3**, a **Bosch BMI160 (GY-BMI160)** 6-axis IMU over I2C, **4x AO3404** low-side N-MOSFET brushed motor drivers (8520 coreless motors), and resistive battery voltage sensing (`VBAT_SENSE`).
 
 Built on top of [`espressif/esp-drone`](https://github.com/espressif/esp-drone) (upstream base commit `9d5a4f8`).
