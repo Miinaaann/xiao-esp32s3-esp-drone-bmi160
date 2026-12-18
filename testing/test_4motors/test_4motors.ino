@@ -1,6 +1,6 @@
 /*
  * Test Wiring 4 Motor Sekaligus - XIAO ESP32-S3 + 4x MOSFET AO3404 (Brushed 8520)
- * Sesuai skematik hardware/Schematic_esp-drone_2026-10-31.svg:
+ * Sesuai skematik hardware/schematic-esp-drone-bmi160.svg:
  *
  *   Motor | XIAO Pin   | Gate R (100R) | Pull-down (10k) | MOSFET | Flyback | Cap 100nF
  *   ------|------------|---------------|-----------------|--------|---------|----------
@@ -758,7 +758,7 @@ void setup() {
   Serial.println(F("\n================================================="));
   Serial.println(F("  ESP-DRONE: TEST 4 MOTOR SEKALIGUS (XIAO S3)"));
   Serial.println(F("================================================="));
-  Serial.println(F("Mapping pin sesuai Schematic_esp-drone_2026-10-31:"));
+  Serial.println(F("Mapping pin sesuai schematic-esp-drone-bmi160:"));
   Serial.println(F("  - M1 (Q1/D1/C1) : D0 / GPIO1"));
   Serial.println(F("  - M2 (Q2/D2/C2) : D1 / GPIO2"));
   Serial.println(F("  - M3 (Q3/D3/C3) : D3 / GPIO4"));

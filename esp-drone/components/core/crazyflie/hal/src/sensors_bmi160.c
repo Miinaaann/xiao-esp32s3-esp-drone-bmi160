@@ -114,6 +114,11 @@ static float cosPitch;
 static float sinPitch;
 static float cosRoll;
 static float sinRoll;
+static float pitchCalibDeg = PITCH_CALIB;
+static float rollCalibDeg = ROLL_CALIB;
+static float appliedPitchCalibDeg = 0.0f;
+static float appliedRollCalibDeg = 0.0f;
+static bool calibTrigInit = false;
 
 STATIC_MEM_TASK_ALLOC(sensorsTask, SENSORS_TASK_STACKSIZE);
 
@@ -257,8 +262,25 @@ static bool processAccScale(int16_t ax, int16_t ay, int16_t az)
     return accBiasFound;
 }
 
+static void sensorsUpdateCalibTrig(void)
+{
+    if (!calibTrigInit ||
+        pitchCalibDeg != appliedPitchCalibDeg ||
+        rollCalibDeg != appliedRollCalibDeg) {
+        appliedPitchCalibDeg = pitchCalibDeg;
+        appliedRollCalibDeg = rollCalibDeg;
+        cosPitch = cosf(appliedPitchCalibDeg * (float)M_PI / 180.0f);
+        sinPitch = sinf(appliedPitchCalibDeg * (float)M_PI / 180.0f);
+        cosRoll = cosf(appliedRollCalibDeg * (float)M_PI / 180.0f);
+        sinRoll = sinf(appliedRollCalibDeg * (float)M_PI / 180.0f);
+        calibTrigInit = true;
+    }
+}
+
 static void sensorsAccAlignToGravity(Axis3f *in, Axis3f *out)
 {
+    sensorsUpdateCalibTrig();
+
     Axis3f rx;
     Axis3f ry;
 
@@ -268,7 +290,7 @@ static void sensorsAccAlignToGravity(Axis3f *in, Axis3f *out)
 
     ry.x = rx.x * cosPitch - rx.z * sinPitch;
     ry.y = rx.y;
-    ry.z = -rx.x * sinPitch + rx.z * cosPitch;
+    ry.z = rx.x * sinPitch + rx.z * cosPitch;
 
     out->x = ry.x;
     out->y = ry.y;
@@ -378,12 +400,9 @@ static bool sensorsDeviceInit(void)
         lpf2pInit(&accLpf[i], 1000, ACCEL_LPF_CUTOFF_FREQ);
     }
 
-    cosPitch = cosf(PITCH_CALIB * (float)M_PI / 180.0f);
-    sinPitch = sinf(PITCH_CALIB * (float)M_PI / 180.0f);
-    cosRoll = cosf(ROLL_CALIB * (float)M_PI / 180.0f);
-    sinRoll = sinf(ROLL_CALIB * (float)M_PI / 180.0f);
+    sensorsUpdateCalibTrig();
     DEBUG_PRINTI("BMI160 sensors init done (pitch_calib=%.2f, roll_calib=%.2f)",
-                 (double)PITCH_CALIB, (double)ROLL_CALIB);
+                 (double)pitchCalibDeg, (double)rollCalibDeg);
     return true;
 }
 
@@ -585,3 +604,8 @@ PARAM_ADD(PARAM_UINT8 | PARAM_RONLY, HMC5883L, &isMagnetometerPresent)
 PARAM_ADD(PARAM_UINT8 | PARAM_RONLY, pmw3901, &isPmw3901Present)
 PARAM_ADD(PARAM_UINT8 | PARAM_RONLY, MS5611, &isBarometerPresent)
 PARAM_GROUP_STOP(imu_tests)
+
+PARAM_GROUP_START(imu_calib)
+PARAM_ADD(PARAM_FLOAT, pitch, &pitchCalibDeg)
+PARAM_ADD(PARAM_FLOAT, roll, &rollCalibDeg)
+PARAM_GROUP_STOP(imu_calib)

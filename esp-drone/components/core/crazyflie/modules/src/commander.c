@@ -35,6 +35,7 @@
 
 #include "cf_math.h"
 #include "param.h"
+#include "system.h"
 #include "stm32_legacy.h"
 #include "static_mem.h"
 
@@ -113,6 +114,9 @@ void commanderGetSetpoint(setpoint_t *setpoint, const state_t *state)
     }
     if (!enableHighLevel || crtpCommanderHighLevelIsStopped()) {
       memcpy(setpoint, &nullSetpoint, sizeof(nullSetpoint));
+      if (systemIsArmed()) {
+        systemSetArmed(false);
+      }
     }
   } else if ((currentTime - setpoint->timestamp) > COMMANDER_WDT_TIMEOUT_STABILIZE) {
     xQueueOverwrite(priorityQueue, &priorityDisable);

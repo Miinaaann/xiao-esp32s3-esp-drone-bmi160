@@ -32,6 +32,7 @@
 #include "estimator.h"
 #include "crtp.h"
 #include "param.h"
+#include "system.h"
 #include "FreeRTOS.h"
 #include "num.h"
 #include "stm32_legacy.h"
@@ -168,6 +169,10 @@ void crtpCommanderRpytDecodeSetpoint(setpoint_t *setpoint, CRTPPacket *pk)
   }
   if (values->thrust == 0) {
     thrustLocked = false;
+    if (!systemIsArmed()) {
+      systemSetArmed(true);
+      DEBUG_PRINTI("System armed on zero-thrust setpoint");
+    }
   }
 
   // Thrust
