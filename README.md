@@ -92,4 +92,4 @@ Standalone Arduino IDE sketches (board `XIAO_ESP32S3`, Serial Monitor `115200` b
 ## License & Credits
 
 - Firmware base: [`espressif/esp-drone`](https://github.com/espressif/esp-drone)
-- License: GNU General Public License v3.0 — see [`esp-drone/LICENSE`](esp-drone/LICENSE).
+- License: GNU General Public License v3.0 — see [`LICENSE`](LICENSE).
